@@ -5,6 +5,8 @@ from rich.prompt import Prompt  # <-- 1. Import Prompt from rich
 from core.prompts import ask_features
 from core.installer import create_project
 
+import utils.transport
+import utils.session
 app = typer.Typer()
 
 
