@@ -1,0 +1,28 @@
+"""Root URL configuration for {{ project_name }}."""
+
+from django.conf import settings
+from django.conf.urls.static import static
+from django.contrib import admin
+from django.http import HttpRequest, JsonResponse
+from django.urls import path
+{% if "drf" in features %}
+from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
+{% endif %}
+
+
+def health_check(_request: HttpRequest) -> JsonResponse:
+    """Lightweight liveness/readiness check endpoint."""
+    return JsonResponse({"status": "ok", "service": "{{ project_name }}"})
+
+
+urlpatterns = [
+    path("admin/", admin.site.urls),
+    path("health/", health_check, name="health-check"),
+{% if "drf" in features %}
+    path("api/auth/token/", TokenObtainPairView.as_view(), name="token-obtain-pair"),
+    path("api/auth/token/refresh/", TokenRefreshView.as_view(), name="token-refresh"),
+{% endif %}
+]
+
+if settings.DEBUG:
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

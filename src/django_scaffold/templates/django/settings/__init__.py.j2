@@ -1,0 +1,14 @@
+"""Dynamic environment settings router.
+
+Routes to `production` when `DJANGO_ENV=production` (or `prod`),
+and defaults safely to `development` for local work.
+"""
+
+import os
+
+DJANGO_ENV = os.getenv("DJANGO_ENV", "development").strip().lower()
+
+if DJANGO_ENV in {"production", "prod"}:
+    from .production import *  # noqa: F401,F403
+else:
+    from .development import *  # noqa: F401,F403

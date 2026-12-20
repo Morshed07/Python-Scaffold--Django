@@ -1,0 +1,46 @@
+# {{ project_name }}
+
+Generated with [Django Scaffold CLI](https://github.com/Morshed07/Python-Scaffold--Django).
+
+## Quick Start (Local Development)
+
+```bash
+# 1. Activate virtual environment
+source venv/bin/activate  # Windows: venv\Scripts\activate
+
+# 2. Apply migrations
+python manage.py migrate
+
+# 3. Start development server
+python manage.py runserver
+```
+
+Health check: `http://127.0.0.1:8000/health/`
+{% if "drf" in features %}
+
+## JWT Authentication Endpoints
+
+- `POST /api/auth/token/` — Obtain access & refresh tokens
+- `POST /api/auth/token/refresh/` — Refresh access token
+{% endif %}
+{% if "docker" in features %}
+
+## Run with Docker Compose (Production Stack)
+
+```bash
+docker compose up --build -d
+```
+{% if "nginx" in features %}
+- App (via Nginx): `http://localhost`
+{% else %}
+- App (Gunicorn): `http://localhost:8000`
+{% endif %}
+{% if "flower" in features %}
+- Flower Dashboard: `http://localhost:5555`
+{% endif %}
+{% endif %}
+
+## Environment Configuration
+
+- `.env.development` — Local SQLite development (`DJANGO_ENV=development`)
+- `.env.production` — Production PostgreSQL configuration (`DJANGO_ENV=production`)

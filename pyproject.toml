@@ -1,0 +1,88 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "django-scaffold-cli"
+version = "1.0.0"
+description = "Interactive CLI tool to bootstrap production-ready Django projects with split settings, DRF, Celery, Redis, Docker, and Nginx."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [
+    { name = "Morshed Nayeem" }
+]
+keywords = [
+    "django",
+    "scaffold",
+    "cli",
+    "boilerplate",
+    "starter",
+    "drf",
+    "celery",
+    "docker",
+    "cookiecutter",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Framework :: Django",
+    "Framework :: Django :: 4.2",
+    "Framework :: Django :: 5.0",
+    "Framework :: Django :: 5.1",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Software Development :: Code Generators",
+]
+dependencies = [
+    "typer>=0.12.0",
+    "rich>=13.0.0",
+    "Jinja2>=3.1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.6.0",
+    "build>=1.2.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/Morshed07/Python-Scaffold--Django"
+Repository = "https://github.com/Morshed07/Python-Scaffold--Django"
+Issues = "https://github.com/Morshed07/Python-Scaffold--Django/issues"
+
+[project.scripts]
+django-scaffold = "django_scaffold.cli:run"
+djs = "django_scaffold.cli:run"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+django_scaffold = [
+    "templates/*.j2",
+    "templates/**/*.j2",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

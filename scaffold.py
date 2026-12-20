@@ -1,66 +1,20 @@
-import typer
-from rich import print
-from rich.prompt import Prompt  # <-- 1. Import Prompt from rich
+#!/usr/bin/env python3
+"""Backward-compatible script runner (`python scaffold.py`).
 
-from core.prompts import ask_features
-from core.installer import create_project
-
-app = typer.Typer()
-
-
-WELCOME_MESSAGE = """
-[bold cyan]
-╔══════════════════════════════════════════════╗
-║                                              ║
-║        🚀 Django Scaffold CLI 🚀             ║
-║                                              ║
-║  Production-ready Django project starter     ║
-║                                              ║
-╚══════════════════════════════════════════════╝
-[/bold cyan]
-
-[green]Features:[/green]
-  ✅ Django Production Setup
-  ✅ Docker & PostgreSQL
-  ✅ Celery + Redis + Flower
-  ✅ Environment Separation
-  ✅ Clean Scalable Structure
-
-[bold yellow]Happy Coding, Developer! 👨‍💻[/bold yellow]
+Prefer installing the package (`pipx install .` or `pip install -e .`)
+and running `django-scaffold` or `djs` directly from anywhere.
 """
 
+from __future__ import annotations
 
-@app.command()
-def main(
-    name: str = typer.Argument(
-        None,
-        help="Project name"
-    ),
+import sys
+from pathlib import Path
 
-    features: list[str] = typer.Option(
-        None,
-        "--features",
-        "-f",
-        help="Optional features"
-    )
-):
+_SRC_DIR = Path(__file__).resolve().parent / "src"
+if _SRC_DIR.is_dir() and str(_SRC_DIR) not in sys.path:
+    sys.path.insert(0, str(_SRC_DIR))
 
-    print(WELCOME_MESSAGE)
-
-    # Ask project name if not provided
-    if not name:
-        # 2. Use Prompt.ask instead of typer.prompt
-        name = Prompt.ask("[cyan]Project name[/cyan]")
-
-    # Ask feature prompts if not provided
-    if not features:
-        features = ask_features()
-
-    create_project(
-        project_name=name,
-        features=features
-    )
-
+from django_scaffold.cli import run  # noqa: E402
 
 if __name__ == "__main__":
-    app()
+    run()
