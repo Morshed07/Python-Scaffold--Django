@@ -20,36 +20,162 @@ An interactive, `npx`-style CLI tool (`django-scaffold` / `djs`) to bootstrap **
 
 ---
 
-## 📦 Installation (Use Like `npm install -g` / `npx`)
+## 📦 Installation & Setup Guide
 
-### Option 1 — Install Globally as an Isolated CLI Tool (Recommended)
+You can install and use `django-scaffold` (`djs`) either **globally** across your entire machine (just like `npm install -g` / `npx`) or inside a **local virtual environment (`.venv`)**.
 
-Using **[pipx](https://pipx.pypa.io/)** or **[uv](https://docs.astral.sh/uv/)**:
+---
+
+### 🌍 Part 1 — Global Installation & Management (Run From Any Folder)
+
+Installing globally lets you open any terminal anywhere on your computer and run `djs` or `django-scaffold` without activating a virtual environment.
+
+#### Method A: Using `pipx` (Recommended — Isolated Global CLI)
+
+1. **Install `pipx`** *(if you don't have it yet)*:
+   ```bash
+   # macOS
+   brew install pipx && pipx ensurepath
+
+   # Windows / Linux
+   python -m pip install --user pipx && python -m pipx ensurepath
+   ```
+   *(Restart your terminal once after running `pipx ensurepath`.)*
+
+2. **Install `django-scaffold` globally:**
+   ```bash
+   # Directly from GitHub
+   pipx install git+https://github.com/Morshed07/Python-Scaffold--Django.git
+
+   # OR from a locally cloned folder (editable mode so local code edits apply live)
+   pipx install -e .
+   ```
+
+3. **Manage (Upgrade / List / Uninstall):**
+   ```bash
+   pipx list                              # Check installed CLI binaries (django-scaffold, djs)
+   pipx upgrade django-scaffold-cli       # Upgrade to latest version
+   pipx uninstall django-scaffold-cli     # Remove global CLI tool
+   ```
+
+---
+
+#### Method B: Using `uv` (Fastest Global Install & Zero-Install `npx` Style)
 
 ```bash
-# Install directly from GitHub right now
-pipx install git+https://github.com/Morshed07/Python-Scaffold--Django.git
-
-# Or with uv
+# Install globally from GitHub
 uv tool install git+https://github.com/Morshed07/Python-Scaffold--Django.git
+
+# OR install globally from a locally cloned folder
+uv tool install --editable .
+
+# Zero-install one-liner (runs directly without installing, just like npx!)
+uvx --from git+https://github.com/Morshed07/Python-Scaffold--Django.git djs my-api
+
+# Upgrade / Uninstall
+uv tool upgrade django-scaffold-cli
+uv tool uninstall django-scaffold-cli
 ```
 
-*(Once published on PyPI, you can also run `pipx install django-scaffold-cli` or `uv tool install django-scaffold-cli`.)*
+---
 
-### Option 2 — Zero-Install One-Liner (Like `npx`)
+#### Method C: Using Global `pip` (System or `pyenv` Python)
+
+If you use `pyenv` or want to install directly into your active global Python environment:
 
 ```bash
-uvx --from git+https://github.com/Morshed07/Python-Scaffold--Django.git django-scaffold my-api
+# Install directly from GitHub
+pip3 install git+https://github.com/Morshed07/Python-Scaffold--Django.git
+
+# OR from inside the cloned repository (editable mode)
+pip3 install -e .
 ```
 
-### Option 3 — Local Editable Install (For Contributors)
+- **Using `pyenv`?** Run `pyenv rehash` once if `djs` isn't recognized right away.
+- **Using `--user` install (`pip3 install --user .`)?** Make sure `~/.local/bin` (macOS/Linux) or `%APPDATA%\Python\Python3x\Scripts` (Windows) is on your `PATH`.
+- **Update / Uninstall:**
+  ```bash
+  pip3 install --upgrade git+https://github.com/Morshed07/Python-Scaffold--Django.git
+  pip3 uninstall django-scaffold-cli
+  ```
 
+---
+
+#### ✅ Verify Global Setup
+
+From any directory (e.g. `cd ~` or `cd ~/Desktop`):
+
+```bash
+# Check binary location
+which djs              # macOS / Linux
+where djs              # Windows
+
+# Verify CLI works
+djs --version
+djs --list-features
+```
+
+---
+
+### 🧪 Part 2 — Local Virtual Environment (`.venv`) Installation
+
+Use this approach if you want to keep everything strictly isolated inside the cloned repository or contribute to the tool itself.
+
+#### 1. Clone the repository
 ```bash
 git clone https://github.com/Morshed07/Python-Scaffold--Django.git
 cd Python-Scaffold--Django
+```
+
+#### 2. Create a local virtual environment (`.venv`)
+```bash
+# macOS / Linux
 python3 -m venv .venv
-source .venv/bin/activate  # Windows: .venv\Scripts\activate
+
+# Windows
+python -m venv .venv
+```
+
+#### 3. Activate the virtual environment
+- **macOS / Linux:**
+  ```bash
+  source .venv/bin/activate
+  ```
+- **Windows (PowerShell):**
+  ```powershell
+  .\.venv\Scripts\Activate.ps1
+  ```
+- **Windows (Command Prompt):**
+  ```cmd
+  .venv\Scripts\activate.bat
+  ```
+
+#### 4. Install the CLI inside `.venv`
+```bash
+# Standard editable install (changes in src/ take effect immediately)
+pip install -e .
+
+# OR install with testing & linting dependencies (pytest, ruff, build)
 pip install -e ".[dev]"
+```
+
+#### 5. Run from local `.venv`
+```bash
+# While .venv is active:
+djs --version
+djs my-project --dir ~/Desktop    # Use --dir so new projects are created outside this repo!
+
+# Or run directly WITHOUT activating .venv:
+./.venv/bin/djs                   # macOS / Linux
+.venv\Scripts\djs.exe             # Windows
+
+# Legacy script runner also works:
+python scaffold.py
+```
+
+#### 6. Deactivate `.venv` when finished
+```bash
+deactivate
 ```
 
 ---
