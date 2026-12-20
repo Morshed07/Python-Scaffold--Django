@@ -1,6 +1,5 @@
 # 🚀 Django Scaffold CLI
 
-[![CI](https://github.com/Morshed07/Python-Scaffold--Django/actions/workflows/ci.yml/badge.svg)](https://github.com/Morshed07/Python-Scaffold--Django/actions/workflows/ci.yml)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![Django 5.x](https://img.shields.io/badge/django-5.x-092E20?logo=django&logoColor=white)](https://www.djangoproject.com/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
