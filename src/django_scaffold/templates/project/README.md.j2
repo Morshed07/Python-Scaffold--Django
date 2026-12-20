@@ -16,6 +16,18 @@ python manage.py runserver
 ```
 
 Health check: `http://127.0.0.1:8000/health/`
+
+## Creating Local Apps (`apps/`)
+
+Keep all project-specific Django apps inside the `apps/` package:
+
+```bash
+mkdir -p apps/accounts
+python manage.py startapp accounts apps/accounts
+```
+
+1. Update `apps/accounts/apps.py` → set `name = "apps.accounts"`
+2. Register `"apps.accounts"` under `LOCAL_APPS` in `config/settings/base.py`
 {% if "drf" in features %}
 
 ## JWT Authentication Endpoints

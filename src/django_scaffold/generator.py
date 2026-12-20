@@ -107,6 +107,7 @@ def generate_project(
     # 1. Core Django project & split settings
     template_mappings: list[tuple[str, str, bool]] = [
         ("django/manage.py.j2", "manage.py", True),
+        ("django/apps_init.py.j2", "apps/__init__.py", False),
         ("django/config_init.py.j2", "config/__init__.py", False),
         ("django/urls.py.j2", "config/urls.py", False),
         ("django/wsgi.py.j2", "config/wsgi.py", False),

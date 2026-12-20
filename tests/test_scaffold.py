@@ -124,6 +124,7 @@ class GeneratorTests(unittest.TestCase):
             self.assertNotIn("whitenoise", base_py)
             self.assertNotIn("TokenObtainPairView", urls_py)
             self.assertIn("DJANGO_ENV", settings_init)
+            self.assertTrue((result.project_dir / "apps/__init__.py").exists())
             self.assertFalse((result.project_dir / "Dockerfile").exists())
             self.assertFalse((result.project_dir / "config/celery.py").exists())
 

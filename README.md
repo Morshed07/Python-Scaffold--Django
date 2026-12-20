@@ -260,6 +260,8 @@ djs --help
 
 ```text
 my-saas/
+├── apps/
+│   └── __init__.py          # Dedicated package for all custom Django apps (e.g. apps.accounts)
 ├── config/
 │   ├── __init__.py          # Exports celery_app when Celery is enabled
 │   ├── asgi.py

@@ -39,7 +39,8 @@ THIRD_PARTY_APPS = [
 ]
 
 LOCAL_APPS: list[str] = [
-    # Add your local Django apps here, e.g. "apps.accounts",
+    # Keep all custom Django apps inside the `apps/` folder.
+    # Example: "apps.accounts",
 ]
 
 INSTALLED_APPS = DJANGO_APPS + THIRD_PARTY_APPS + LOCAL_APPS
