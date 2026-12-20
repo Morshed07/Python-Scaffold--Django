@@ -1,18 +1,19 @@
-# 🚀 Django Scaffold CLI
+# 🚀 djcraft
 
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![Django 5.x](https://img.shields.io/badge/django-5.x-092E20?logo=django&logoColor=white)](https://www.djangoproject.com/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
-An interactive, `npx`-style CLI tool (`django-scaffold` / `djs`) to bootstrap **production-ready Django projects** in seconds — complete with split environments, DRF + JWT authentication, Celery + Redis + Flower workers, PostgreSQL, Docker Compose, and Nginx.
+An interactive, `npx`-style CLI tool (`djcraft` / `djs`) to craft **production-ready Django projects** in seconds — complete with split environments, dedicated `apps/` folder, DRF + JWT authentication, Celery + Redis + Flower workers, PostgreSQL, Docker Compose, and Nginx.
 
 ---
 
 ## ✨ Highlights
 
-- **Global CLI Experience:** Run `django-scaffold my-api` or the short alias `djs my-api` from any folder — just like `npx create-next-app`.
+- **Global CLI Experience:** Run `djcraft my-api` (or the short alias `djs my-api`) from any folder — just like `npx create-next-app`.
+- **Clean Modular `apps/` Structure:** Scaffolds a dedicated `apps/` package out of the box so all custom Django apps stay neatly organized.
 - **True Split Settings Architecture:** Separate `base.py`, `development.py` (SQLite), and `production.py` (PostgreSQL + security headers) automatically routed via `DJANGO_ENV`.
-- **Smart Feature Dependency Resolution:** Selecting `flower` or `beat` automatically wires up `celery` and `redis`; selecting `nginx` automatically configures `docker`.
+- **Smart Interactive `y/n` & Dependency Resolution:** Selecting `flower` or `beat` automatically wires up `celery` and `redis`; selecting `nginx` automatically configures `docker`.
 - **Cryptographic Secrets Out of the Box:** Auto-generates unique random `SECRET_KEY` values in `.env.development` and `.env.production` alongside `.env.example` and `.gitignore`.
 - **Production Docker Stack:** Multi-service `docker-compose.yml` with PostgreSQL & Redis healthchecks, Gunicorn, Celery worker/beat, Flower dashboard, and Nginx static/media reverse proxy.
 - **Built-in Health & Auth Routes:** Ready `/health/` endpoint plus `/api/auth/token/` SimpleJWT endpoints when DRF is enabled.
@@ -21,13 +22,13 @@ An interactive, `npx`-style CLI tool (`django-scaffold` / `djs`) to bootstrap **
 
 ## 📦 Installation & Setup Guide
 
-You can install and use `django-scaffold` (`djs`) either **globally** across your entire machine (just like `npm install -g` / `npx`) or inside a **local virtual environment (`.venv`)**.
+You can install and use `djcraft` (`djs`) either **globally from GitHub** across your entire machine (just like `npm install -g` / `npx`) or inside a **local virtual environment (`.venv`)**.
 
 ---
 
-### 🌍 Part 1 — Global Installation & Management (Run From Any Folder)
+### 🌍 Part 1 — Global Installation & Management (Direct from GitHub)
 
-Installing globally lets you open any terminal anywhere on your computer and run `djs` or `django-scaffold` without activating a virtual environment.
+Installing globally lets you open any terminal anywhere on your computer and run `djcraft` or `djs` without activating a virtual environment.
 
 #### Method A: Using `pipx` (Recommended — Isolated Global CLI)
 
@@ -41,20 +42,19 @@ Installing globally lets you open any terminal anywhere on your computer and run
    ```
    *(Restart your terminal once after running `pipx ensurepath`.)*
 
-2. **Install `django-scaffold` globally:**
+2. **Install `djcraft` globally from GitHub:**
    ```bash
-   # Directly from GitHub
    pipx install git+https://github.com/Morshed07/Python-Scaffold--Django.git
 
    # OR from a locally cloned folder (editable mode so local code edits apply live)
    pipx install -e .
    ```
 
-3. **Manage (Upgrade / List / Uninstall):**
+3. **Manage (Update from GitHub / List / Uninstall):**
    ```bash
-   pipx list                              # Check installed CLI binaries (django-scaffold, djs)
-   pipx upgrade django-scaffold-cli       # Upgrade to latest version
-   pipx uninstall django-scaffold-cli     # Remove global CLI tool
+   pipx list                     # Check installed CLI binaries (djcraft, djs)
+   pipx upgrade djcraft          # Pull & upgrade latest commits from GitHub
+   pipx uninstall djcraft        # Remove global CLI tool
    ```
 
 ---
@@ -62,18 +62,18 @@ Installing globally lets you open any terminal anywhere on your computer and run
 #### Method B: Using `uv` (Fastest Global Install & Zero-Install `npx` Style)
 
 ```bash
+# Zero-install one-liner directly from GitHub (runs without installing, just like npx!)
+uvx --from git+https://github.com/Morshed07/Python-Scaffold--Django.git djcraft my-api
+
 # Install globally from GitHub
 uv tool install git+https://github.com/Morshed07/Python-Scaffold--Django.git
 
 # OR install globally from a locally cloned folder
 uv tool install --editable .
 
-# Zero-install one-liner (runs directly without installing, just like npx!)
-uvx --from git+https://github.com/Morshed07/Python-Scaffold--Django.git djs my-api
-
 # Upgrade / Uninstall
-uv tool upgrade django-scaffold-cli
-uv tool uninstall django-scaffold-cli
+uv tool upgrade djcraft
+uv tool uninstall djcraft
 ```
 
 ---
@@ -83,19 +83,19 @@ uv tool uninstall django-scaffold-cli
 If you use `pyenv` or want to install directly into your active global Python environment:
 
 ```bash
-# Install directly from GitHub
+# Directly from GitHub
 pip3 install git+https://github.com/Morshed07/Python-Scaffold--Django.git
 
 # OR from inside the cloned repository (editable mode)
 pip3 install -e .
 ```
 
-- **Using `pyenv`?** Run `pyenv rehash` once if `djs` isn't recognized right away.
+- **Using `pyenv`?** Run `pyenv rehash` once if `djcraft` / `djs` isn't recognized right away.
 - **Using `--user` install (`pip3 install --user .`)?** Make sure `~/.local/bin` (macOS/Linux) or `%APPDATA%\Python\Python3x\Scripts` (Windows) is on your `PATH`.
-- **Update / Uninstall:**
+- **Update from GitHub / Uninstall:**
   ```bash
-  pip3 install --upgrade git+https://github.com/Morshed07/Python-Scaffold--Django.git
-  pip3 uninstall django-scaffold-cli
+  pip3 install --upgrade --force-reinstall git+https://github.com/Morshed07/Python-Scaffold--Django.git
+  pip3 uninstall djcraft
   ```
 
 ---
@@ -106,19 +106,19 @@ From any directory (e.g. `cd ~` or `cd ~/Desktop`):
 
 ```bash
 # Check binary location
-which djs              # macOS / Linux
-where djs              # Windows
+which djcraft          # macOS / Linux
+where djcraft          # Windows
 
 # Verify CLI works
-djs --version
-djs --list-features
+djcraft --version
+djcraft --list-features
 ```
 
 ---
 
 ### 🧪 Part 2 — Local Virtual Environment (`.venv`) Installation
 
-Use this approach if you want to keep everything strictly isolated inside the cloned repository or contribute to the tool itself.
+Use this approach if you want to keep everything strictly isolated inside the cloned repository or contribute to `djcraft`.
 
 #### 1. Clone the repository
 ```bash
@@ -149,26 +149,27 @@ python -m venv .venv
   .venv\Scripts\activate.bat
   ```
 
-#### 4. Install the CLI inside `.venv`
+#### 4. Install `djcraft` inside `.venv`
 ```bash
 # Standard editable install (changes in src/ take effect immediately)
 pip install -e .
 
-# OR install with testing & linting dependencies (pytest, ruff, build)
+# OR install with testing, linting & PyPI publishing dependencies (pytest, ruff, build, twine)
 pip install -e ".[dev]"
 ```
 
 #### 5. Run from local `.venv`
 ```bash
 # While .venv is active:
-djs --version
-djs my-project --dir ~/Desktop    # Use --dir so new projects are created outside this repo!
+djcraft --version
+djcraft my-project --dir ~/Desktop   # Use --dir so new projects are created outside this repo!
 
 # Or run directly WITHOUT activating .venv:
-./.venv/bin/djs                   # macOS / Linux
-.venv\Scripts\djs.exe             # Windows
+./.venv/bin/djcraft                  # macOS / Linux
+.venv\Scripts\djcraft.exe            # Windows
 
-# Legacy script runner also works:
+# Short alias `djs` and legacy runner also work:
+djs
 python scaffold.py
 ```
 
@@ -186,7 +187,7 @@ deactivate
 Launch the interactive wizard from any directory:
 
 ```bash
-django-scaffold
+djcraft
 # or use the short alias:
 djs
 ```
@@ -195,30 +196,30 @@ djs
 
 ```bash
 # Recommended REST API stack (DRF + JWT + CORS + WhiteNoise + Docker & PostgreSQL)
-djs my-api --preset api
+djcraft my-api --preset api
 
 # Full production async stack (DRF + Celery + Beat + Flower + Redis + Pillow + Docker + Nginx)
-djs my-saas --preset fullstack
+djcraft my-saas --preset fullstack
 
 # Lean starter (Split settings + WhiteNoise + env separation)
-djs my-site --preset minimal
+djcraft my-site --preset minimal
 ```
 
 ### Custom Feature Selection
 
 ```bash
 # Comma-separated or repeated -f flags (dependencies auto-resolve!)
-djs billing-service -f drf,celery,docker
+djcraft billing-service -f drf,celery,docker
 
 # Generate architecture instantly without creating venv / running pip install
-djs fast-demo --preset fullstack --skip-venv
+djcraft fast-demo --preset fullstack --skip-venv
 ```
 
 ### Inspect Available Features & Presets
 
 ```bash
-djs --list-features
-djs --help
+djcraft --list-features
+djcraft --help
 ```
 
 ---
@@ -290,16 +291,19 @@ my-saas/
 
 ---
 
-## 🧪 Development & Testing
+## 🧪 Testing & Publishing to PyPI
 
 ```bash
-# Run the full test suite
+# Run test suite
 python -m unittest discover -s tests -v
-# or with pytest
-pytest -v
 
-# Lint
-ruff check src tests
+# Build distribution (.whl and .tar.gz)
+rm -rf dist build
+python -m build
+twine check dist/*
+
+# Publish to PyPI
+twine upload dist/*
 ```
 
 ---

@@ -13,13 +13,13 @@ from pathlib import Path
 
 from rich.console import Console
 
-from django_scaffold.features import (
+from djcraft.features import (
     build_requirements,
     get_install_packages,
     resolve_features,
 )
-from django_scaffold.renderer import render_template
-from django_scaffold.validators import (
+from djcraft.renderer import render_template
+from djcraft.validators import (
     to_project_slug,
     validate_project_name,
     validate_target_directory,

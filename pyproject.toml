@@ -3,9 +3,9 @@ requires = ["setuptools>=64", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "django-scaffold-cli"
+name = "djcraft"
 version = "1.0.0"
-description = "Interactive CLI tool to bootstrap production-ready Django projects with split settings, DRF, Celery, Redis, Docker, and Nginx."
+description = "Interactive CLI tool to craft production-ready Django projects with split settings, DRF, Celery, Redis, Docker, and Nginx."
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.10"
@@ -14,6 +14,7 @@ authors = [
 ]
 keywords = [
     "django",
+    "djcraft",
     "scaffold",
     "cli",
     "boilerplate",
@@ -31,7 +32,6 @@ classifiers = [
     "Framework :: Django :: 5.0",
     "Framework :: Django :: 5.1",
     "Intended Audience :: Developers",
-    "License :: OSI Approved :: MIT License",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.10",
@@ -52,6 +52,7 @@ dev = [
     "pytest>=8.0.0",
     "ruff>=0.6.0",
     "build>=1.2.0",
+    "twine>=5.1.0",
 ]
 
 [project.urls]
@@ -60,8 +61,9 @@ Repository = "https://github.com/Morshed07/Python-Scaffold--Django"
 Issues = "https://github.com/Morshed07/Python-Scaffold--Django/issues"
 
 [project.scripts]
-django-scaffold = "django_scaffold.cli:run"
-djs = "django_scaffold.cli:run"
+djcraft = "djcraft.cli:run"
+djs = "djcraft.cli:run"
+django-scaffold = "djcraft.cli:run"
 
 [tool.setuptools]
 include-package-data = true
@@ -70,7 +72,7 @@ include-package-data = true
 where = ["src"]
 
 [tool.setuptools.package-data]
-django_scaffold = [
+djcraft = [
     "templates/*.j2",
     "templates/**/*.j2",
 ]

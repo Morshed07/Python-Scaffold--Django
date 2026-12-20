@@ -1,4 +1,4 @@
-"""Comprehensive test suite for Django Scaffold CLI."""
+"""Comprehensive test suite for djcraft CLI."""
 
 from __future__ import annotations
 
@@ -14,16 +14,16 @@ if str(SRC_DIR) not in sys.path:
 
 from typer.testing import CliRunner  # noqa: E402
 
-from django_scaffold import __version__  # noqa: E402
-from django_scaffold.cli import app  # noqa: E402
-from django_scaffold.features import (  # noqa: E402
+from djcraft import __version__  # noqa: E402
+from djcraft.cli import app  # noqa: E402
+from djcraft.features import (  # noqa: E402
     PRESETS,
     build_requirements,
     parse_feature_inputs,
     resolve_features,
 )
-from django_scaffold.generator import ScaffoldOptions, generate_project  # noqa: E402
-from django_scaffold.validators import (  # noqa: E402
+from djcraft.generator import ScaffoldOptions, generate_project  # noqa: E402
+from djcraft.validators import (  # noqa: E402
     to_project_slug,
     validate_project_name,
     validate_target_directory,

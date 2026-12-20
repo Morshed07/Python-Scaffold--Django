@@ -9,11 +9,11 @@ from rich.console import Console
 from rich.prompt import Confirm, Prompt
 from rich.table import Table
 
-from django_scaffold.features import (
+from djcraft.features import (
     PRESET_DESCRIPTIONS,
     PRESETS,
 )
-from django_scaffold.validators import validate_project_name, validate_target_directory
+from djcraft.validators import validate_project_name, validate_target_directory
 
 PRESET_MENU_ORDER: tuple[tuple[str, str], ...] = (
     ("1", "api"),

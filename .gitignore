@@ -16,15 +16,12 @@ src/*.egg-info/
 
 # IDEs
 .idea/
-.vscode/
 
 # OS
 .DS_Store
 Thumbs.db
 
 # Environment files
-.env
-.env.*
 !.env.example
 
 # Logs
@@ -44,3 +41,5 @@ htmlcov/
 
 # Docker
 *.pid
+config.bat
+node_modules

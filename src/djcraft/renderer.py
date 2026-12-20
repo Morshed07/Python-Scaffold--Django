@@ -8,9 +8,9 @@ from jinja2 import Environment, PackageLoader
 
 
 def get_template_environment() -> Environment:
-    """Create a Jinja2 environment loading templates bundled inside `django_scaffold`."""
+    """Create a Jinja2 environment loading templates bundled inside `djcraft`."""
     return Environment(
-        loader=PackageLoader("django_scaffold", "templates"),
+        loader=PackageLoader("djcraft", "templates"),
         autoescape=False,
         trim_blocks=True,
         lstrip_blocks=True,
