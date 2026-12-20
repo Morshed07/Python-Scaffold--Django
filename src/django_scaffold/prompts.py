@@ -6,12 +6,10 @@ from pathlib import Path
 
 from rich import box
 from rich.console import Console
-from rich.prompt import Prompt
+from rich.prompt import Confirm, Prompt
 from rich.table import Table
 
 from django_scaffold.features import (
-    FEATURE_MAP,
-    FEATURES,
     PRESET_DESCRIPTIONS,
     PRESETS,
 )
@@ -61,7 +59,7 @@ def ask_features(console: Console) -> list[str]:
 
     for idx, key in PRESET_MENU_ORDER:
         if key == "custom":
-            desc = "Pick individual features (DRF, Celery, Redis, Docker, Nginx, ...)"
+            desc = "Choose features step-by-step (Y/N prompts)"
         else:
             desc = PRESET_DESCRIPTIONS[key]
         preset_table.add_row(idx, key, desc)
@@ -84,7 +82,9 @@ def ask_features(console: Console) -> list[str]:
         if raw_choice in choice_map:
             selected_preset = choice_map[raw_choice]
             break
-        console.print("[bold red]✖[/bold red] Enter 1, 2, 3, 4 or a preset name (api, fullstack, minimal, custom).")
+        console.print(
+            "[bold red]✖[/bold red] Enter 1, 2, 3, 4 or a preset name (api, fullstack, minimal, custom)."
+        )
 
     if selected_preset != "custom":
         return list(PRESETS[selected_preset])
@@ -93,75 +93,77 @@ def ask_features(console: Console) -> list[str]:
 
 
 def _ask_custom_features(console: Console) -> list[str]:
-    """Display numbered feature catalog and parse user selection."""
-    console.print()
-    feature_table = Table(
-        title="[bold cyan]Available Features[/bold cyan]",
-        box=box.ROUNDED,
-        header_style="bold magenta",
-    )
-    feature_table.add_column("#", style="bold cyan", width=3, justify="right")
-    feature_table.add_column("Key", style="bold green", width=12)
-    feature_table.add_column("Feature", style="bold white", width=22)
-    feature_table.add_column("Description", style="white")
-
-    default_numbers: list[str] = []
-    index_to_key: dict[str, str] = {}
-
-    for idx, spec in enumerate(FEATURES, start=1):
-        idx_str = str(idx)
-        index_to_key[idx_str] = spec.key
-        if spec.default:
-            default_numbers.append(idx_str)
-
-        dep_note = f" [dim](requires {', '.join(spec.requires)})[/dim]" if spec.requires else ""
-        feature_table.add_row(idx_str, spec.key, spec.label, f"{spec.description}{dep_note}")
-
-    console.print(feature_table)
+    """Prompt step-by-step with smart dependency-aware Y/N questions."""
     console.print(
-        "[dim]Tip: Enter numbers or keys separated by commas (e.g. [bold]1,2,5,8[/bold]), "
-        "[bold]all[/bold], or [bold]none[/bold].[/dim]"
+        "\n[bold cyan]Customize Project Features[/bold cyan] "
+        "[dim](y/n — press Enter to accept default)[/dim]\n"
     )
+    chosen: list[str] = []
 
-    default_str = ",".join(default_numbers)
-    while True:
-        raw = (
-            Prompt.ask(
-                "[bold cyan]?[/bold cyan] Select features",
-                default=default_str,
-                console=console,
-            )
-            .strip()
-            .lower()
-        )
+    if Confirm.ask(
+        "  [bold cyan]?[/bold cyan] Include [bold]Django REST Framework[/bold] [dim](SimpleJWT + CORS)[/dim]",
+        default=True,
+        console=console,
+    ):
+        chosen.append("drf")
 
-        if not raw or raw == "none":
-            return []
-        if raw == "all":
-            return [spec.key for spec in FEATURES]
+    if Confirm.ask(
+        "  [bold cyan]?[/bold cyan] Include [bold]WhiteNoise[/bold] [dim](compressed static files)[/dim]",
+        default=True,
+        console=console,
+    ):
+        chosen.append("whitenoise")
 
-        chosen: list[str] = []
-        invalid: list[str] = []
+    if Confirm.ask(
+        "  [bold cyan]?[/bold cyan] Include [bold]Pillow[/bold] [dim](ImageField image processing)[/dim]",
+        default=False,
+        console=console,
+    ):
+        chosen.append("pillow")
 
-        for token in raw.split(","):
-            item = token.strip()
-            if not item:
-                continue
-            if item in index_to_key:
-                key = index_to_key[item]
-            elif item in FEATURE_MAP:
-                key = item
-            else:
-                invalid.append(item)
-                continue
-
-            if key not in chosen:
-                chosen.append(key)
-
-        if not invalid:
-            return chosen
-
+    if Confirm.ask(
+        "  [bold cyan]?[/bold cyan] Include [bold]Celery[/bold] [dim](async background task worker)[/dim]",
+        default=False,
+        console=console,
+    ):
+        chosen.extend(["redis", "celery"])
         console.print(
-            f"[bold red]✖[/bold red] Unknown selection: {', '.join(invalid)}. "
-            f"Use numbers 1-{len(FEATURES)}, feature keys, 'all', or 'none'."
+            "    [dim cyan]↳ Redis automatically enabled (required for Celery broker)[/dim cyan]"
         )
+
+        if Confirm.ask(
+            "    [bold cyan]?[/bold cyan] Include [bold]Celery Beat[/bold] [dim](periodic scheduled tasks)[/dim]",
+            default=False,
+            console=console,
+        ):
+            chosen.append("beat")
+
+        if Confirm.ask(
+            "    [bold cyan]?[/bold cyan] Include [bold]Flower[/bold] [dim](Celery monitoring web UI)[/dim]",
+            default=False,
+            console=console,
+        ):
+            chosen.append("flower")
+    else:
+        if Confirm.ask(
+            "  [bold cyan]?[/bold cyan] Include [bold]Redis[/bold] [dim](cache backend)[/dim]",
+            default=False,
+            console=console,
+        ):
+            chosen.append("redis")
+
+    if Confirm.ask(
+        "  [bold cyan]?[/bold cyan] Include [bold]Docker & PostgreSQL[/bold] [dim](Dockerfile + Compose stack)[/dim]",
+        default=True,
+        console=console,
+    ):
+        chosen.append("docker")
+
+        if Confirm.ask(
+            "    [bold cyan]?[/bold cyan] Include [bold]Nginx[/bold] [dim](reverse proxy + static/media serving)[/dim]",
+            default=False,
+            console=console,
+        ):
+            chosen.append("nginx")
+
+    return chosen

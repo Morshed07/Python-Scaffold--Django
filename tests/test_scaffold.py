@@ -189,18 +189,38 @@ class CliIntegrationTests(unittest.TestCase):
             self.assertTrue((created / "manage.py").exists())
             self.assertTrue((created / "Dockerfile").exists())
 
-    def test_cli_interactive_custom_flow(self) -> None:
+    def test_cli_interactive_custom_flow_with_celery(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
-            # Enter name "shop_api", choose "4" (custom), choose "1,5" (drf + celery -> auto-adds redis)
+            # Name: shop_api, Preset: 4 (custom)
+            # DRF: y, WhiteNoise: y, Pillow: n, Celery: y (auto-adds redis),
+            # Beat: y, Flower: n, Docker: y, Nginx: y
+            user_input = "shop_api\n4\ny\ny\nn\ny\ny\nn\ny\ny\n"
             res = self.runner.invoke(
                 app,
                 ["--skip-venv", "--no-git", "--dir", tmp],
-                input="shop_api\n4\n1,5\n",
+                input=user_input,
             )
             self.assertEqual(res.exit_code, 0, msg=res.stdout)
             created = Path(tmp) / "shop_api"
             self.assertTrue((created / "config/celery.py").exists())
+            self.assertTrue((created / "nginx/default.conf").exists())
             self.assertIn("redis", res.stdout)
+
+    def test_cli_interactive_custom_flow_without_celery_or_docker(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            # Name: lean_app, Preset: 4 (custom)
+            # DRF: n, WhiteNoise: y, Pillow: n, Celery: n (skips Beat/Flower -> asks Redis),
+            # Redis: n, Docker: n (skips Nginx)
+            user_input = "lean_app\n4\nn\ny\nn\nn\nn\nn\n"
+            res = self.runner.invoke(
+                app,
+                ["--skip-venv", "--no-git", "--dir", tmp],
+                input=user_input,
+            )
+            self.assertEqual(res.exit_code, 0, msg=res.stdout)
+            created = Path(tmp) / "lean_app"
+            self.assertFalse((created / "config/celery.py").exists())
+            self.assertFalse((created / "Dockerfile").exists())
 
     def test_conflicting_preset_and_features_errors(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
